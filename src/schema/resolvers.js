@@ -1,4 +1,5 @@
 import User from "../models/User.js";
+import { Op } from "sequelize";
 
 export const resolvers = {
     Query: {
@@ -8,8 +9,8 @@ export const resolvers = {
         },
         filterUsers: async (_parent, args) => {
             const filter = {};
-            if (args.name) filter.name = args.name;
-            if (args.email) filter.email = args.email;
+            if (args.name) filter.name = { [Op.like]: `%${args.name}%` };
+            if (args.email) filter.email = { [Op.like]: `%${args.email}%` };
 
             return await User.findAll({ where: filter });
         }
