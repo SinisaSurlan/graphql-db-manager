@@ -10,6 +10,13 @@ export const resolvers = {
     Mutation: {
     registerUser: async (_parent, args) => {
       const { name, email } = args;
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if(!emailRegex.test(email)) throw new Error('Invalid email');
+
+      const emailExists = await User.findOne({ where: { email } });
+      if(emailExists) throw new Error('Email already exists');
+
       const newUser = await User.create({ name, email });
       return newUser; 
     },
