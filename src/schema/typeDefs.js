@@ -15,6 +15,7 @@ export const typeDefs = graphql`
     }
     # This "Mutation" type defines the mutations that can be performed
     type Mutation {
-        registerUser(name: String!, email: String!): User
+        registerUser(name: String!, email: String!): User,
+        deleteUser(id: ID!): User
     }
 `

@@ -12,6 +12,13 @@ export const resolvers = {
       const { name, email } = args;
       const newUser = await User.create({ name, email });
       return newUser; 
+    },
+    deleteUser: async(_parent, args) => {
+        const { id } = args;
+        const user = await User.findByPk(id);
+        if(!user) throw new Error('User not found');
+        await User.destroy({ where: { id } });
+        return user;
     }
   }
 };
