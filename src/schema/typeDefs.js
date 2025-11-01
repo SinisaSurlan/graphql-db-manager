@@ -12,6 +12,7 @@ export const typeDefs = graphql`
     # case, the "books" query returns an array of zero or more Books (defined above).
     type Query {
         users: [User]
+        filterUsers(name: String, email: String): [User!]
     }
     # This "Mutation" type defines the mutations that can be performed
     type Mutation {

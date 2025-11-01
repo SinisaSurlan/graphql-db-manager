@@ -5,6 +5,13 @@ export const resolvers = {
         users: async () => {
             const allUsers = await User.findAll();
             return allUsers; 
+        },
+        filterUsers: async (_parent, args) => {
+            const filter = {};
+            if (args.name) filter.name = args.name;
+            if (args.email) filter.email = args.email;
+
+            return await User.findAll({ where: filter });
         }
     },
     Mutation: {
